@@ -1017,7 +1017,7 @@ begin
   rect:= win.contentRectForFrameRect( win.frame );
   rect:= RectToNSRect( ScreenRectFromNSToLCL(rect) );
   imageRef:= CGWindowListCreateImage(
-    rect,
+    NSRectToCGRect(rect),
     kCGWindowListOptionIncludingWindow,
     win.windowNumber,
     kCGWindowImageDefault );
