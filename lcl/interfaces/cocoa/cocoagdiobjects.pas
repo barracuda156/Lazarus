@@ -1987,22 +1987,7 @@ begin
               Locations[k].x := Locations[k].x + CharsDelta[k - 1]
             end;
 
-            Runs := CTLineGetGlyphRuns(CoreLine);
-            if Runs <> nil then
-            begin
-              GlyphCount := 0;
-              RunCount := CFArrayGetCount(Runs);
-              for i := 0 to RunCount - 1 do
-              begin
-                CurRun := CTRunRef(CFArrayGetValueAtIndex(Runs, i));
-                CurGlyphCount := CTRunGetGlyphCount(CurRun);
-                SetLength(Glyphs, CurGlyphCount);
-                CTRunGetGlyphs(CurRun, CFRangeMake(0,0), @Glyphs[0]);
-                RunFont := CFDictionaryGetValue(CTRunGetAttributes(CurRun), kCTFontAttributeName);
-                CTFontDrawGlyphs(runFont, @Glyphs[0], @Locations[GlyphCount], CurGlyphCount, cg);
-                GlyphCount := GlyphCount + CurGlyphCount;
-              end;
-            end
+            CTLineDraw(CoreLine, cg);
           end;
 
           if cfs_Strikeout in FFont.Style then begin
