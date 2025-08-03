@@ -11,7 +11,7 @@ uses
   Controls, ComCtrls, Types, StdCtrls, LCLProc, Graphics, ImgList, Forms,
   WSComCtrls,
   CocoaAll, CocoaPrivate, CocoaWSCommon,
-  CocoaListControl, CocoaListView, CocoaTables, CocoaCollectionView;
+  CocoaListControl, CocoaListView, CocoaTables;
 
 type
   { TCocoaWSCustomListView }
@@ -104,9 +104,6 @@ begin
     processor:= TCocoaTableListViewProcessor.Create;
     TCocoaTableListView(backendControl).lclSetProcessor( processor );
     WSHandler:= TCocoaWSListView_TableViewHandler.Create( cocoaListView );
-  end else begin
-    backendControl:= AllocCocoaCollectionView( viewStyle );
-    WSHandler:= TCocoaWSListView_CollectionViewHandler.Create( cocoaListView );
   end;
 end;
 
