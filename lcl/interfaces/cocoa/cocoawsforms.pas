@@ -789,55 +789,6 @@ var
   ds: TCocoaDesignOverlay;
   cb: TLCLWindowCallback;
 
-{$if NOT defined(DisableCocoaModernForm)}
-  procedure applyCocoaConfigToolBar( const config: TCocoaConfigToolBar );
-  var
-    toolbar: TCocoaToolBar;
-  begin
-    toolbar:= TCocoaToolBarUtils.createToolBar( config );
-    win.setToolbarStyle( config.style );
-    win.setToolbar( toolbar );
-    // in win.setToolBar(), macOS may incorrectly calculate the window size
-    // (ignoring the original TitleBar size) and need to be reset.
-    win.contentView.lclSetFrame( AWinControl.BoundsRect );
-  end;
-
-  procedure applyCocoaConfigTitleBar( const config: TCocoaConfigTitleBar );
-  begin
-    win.setTitlebarAppearsTransparent( config.transparent );
-    win.setTitlebarSeparatorStyle( config.separatorStyle );
-  end;
-
-  function getFormConfig: PCocoaConfigForm;
-  begin
-    Result:= TCocoaFormUtils.getConfigByName( AWinControl.Name );
-    if Assigned(Result) then
-      Exit;
-
-    Result:= TCocoaFormUtils.getConfigByClassName( AWinControl.ClassName );
-    if Assigned(Result) then
-      Exit;
-
-    if Application.MainForm = AWinControl then
-      Result:= TCocoaFormUtils.getConfigForMainForm;
-  end;
-
-  procedure applyCocoaConfigForm;
-  var
-    pFormConfig: PCocoaConfigForm;
-  begin
-    if NSAppKitVersionNumber < NSAppKitVersionNumber11_0 then
-      Exit;
-
-    pFormConfig:= getFormConfig;
-    if NOT Assigned(pFormConfig) then
-      Exit;
-
-    applyCocoaConfigTitleBar( pFormConfig^.titleBar );
-    applyCocoaConfigToolBar( pFormConfig^.toolBar );
-  end;
-{$endif}
-
 begin
   //todo: create TCocoaWindow or TCocoaPanel depending on the border style
   //      if parent is specified neither Window nor Panel needs to be created
@@ -925,10 +876,6 @@ begin
     cnt.callback.IsOpaque:=true;
     cnt.wincallback := TCocoaWindow(win).callback;
     win.setContentView(cnt);
-
-{$if NOT defined(DisableCocoaModernForm)}
-    applyCocoaConfigForm;
-{$endif}
 
     win.makeFirstResponder(doc);
   end
