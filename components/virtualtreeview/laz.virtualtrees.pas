@@ -5791,12 +5791,12 @@ end;
 
 function TBufferedUTF8String.GetAsUTF8String: String;
 begin
-  SetString(Result, FStart, FPosition - FStart);
+  System.SetString(Result, FStart, FPosition - FStart);
 end;
 
 function TBufferedUTF8String.GetAsString: String;
 begin
-  SetString(Result, FStart, FPosition - FStart);
+  System.SetString(Result, FStart, FPosition - FStart);
 end;
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -5821,7 +5821,7 @@ begin
     FPosition := FStart + LastOffset;
     FEnd := FStart + NewLen;
   end;
-  Move(PChar(S)^, FPosition^, Len);
+  System.Move(PChar(S)^, FPosition^, Len);
   Inc(FPosition, Len);
 end;
 
@@ -23401,7 +23401,7 @@ begin
       else
       begin
         // insert remaining new entries at position 0
-        Move(NewItems[0], FSelection[0], (J + 1) * SizeOf(Pointer));
+        System.Move(NewItems[0], FSelection[0], (J + 1) * SizeOf(Pointer));
         // nothing more to do so exit main loop
         Break;
       end;
@@ -23412,7 +23412,7 @@ begin
       Dec(I);
       // move all entries which are greater than the greatest entry in the new items list up
       // so the remaining gap travels down to where new items must be inserted
-      Move(FSelection[I + 1], FSelection[I + J + 2], (CurrentEnd - I) * SizeOf(Pointer));
+      System.Move(FSelection[I + 1], FSelection[I + J + 2], (CurrentEnd - I) * SizeOf(Pointer));
       CurrentEnd := I;
     end;
 
@@ -25105,7 +25105,7 @@ begin
     begin
       Exclude(Node.States, vsSelected);
       if FindNodeInSelection(Node, {%H-}Index, -1, -1) and (Index < FSelectionCount - 1) then
-        Move(FSelection[Index + 1], FSelection[Index], (FSelectionCount - Index - 1) * SizeOf(Pointer));
+        System.Move(FSelection[Index + 1], FSelection[Index], (FSelectionCount - Index - 1) * SizeOf(Pointer));
       if FSelectionCount > 0 then
         Dec(FSelectionCount);
       SetLength(FSelection, FSelectionCount);
