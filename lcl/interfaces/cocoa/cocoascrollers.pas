@@ -1189,7 +1189,7 @@ end;
 
 procedure TCocoaScrollBar.setDoubleValue(newValue: double);
 var
-  proportion: CGFloat;
+  proportion: Double;
 begin
   if newValue < 0 then newValue:= 0;
   if newValue > 1 then newValue:= 1;
@@ -1200,12 +1200,14 @@ end;
 
 procedure TCocoaScrollBar.setKnobProportion(newValue: CGFloat);
 var
-  position: CGFloat;
+  position: Double;
+  newValueDouble: Double;
 begin
   if newValue < 0 then newValue:= 0;
   if newValue > 1 then newValue:= 1;
   position:= self.doubleValue;
-  _manager.onKnobValueUpdated( self, position, newValue );
+  newValueDouble:= newValue;
+  _manager.onKnobValueUpdated( self, position, newValueDouble );
   inherited;
 end;
 
