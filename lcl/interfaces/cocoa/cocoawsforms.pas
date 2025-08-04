@@ -813,8 +813,6 @@ begin
 
   cnt.setHasHorizontalScroller( hasHorzScrollBar(AWinControl) );
   cnt.setHasVerticalScroller( hasVertScrollBar(AWinControl) );
-  cnt.setVerticalScrollElasticity(NSScrollElasticityNone);
-  cnt.setHorizontalScrollElasticity(NSScrollElasticityNone);
   cnt.setDocumentView(doc);
   cnt.setDrawsBackground(false); // everything is covered anyway
   doc.setHidden(false);
