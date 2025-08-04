@@ -259,17 +259,6 @@ function LCLGetTopRow(tbl: NSTableView): Integer;
 
 implementation
 
-type
-  { TCocoaTableRowView }
-
-  TCocoaTableRowView = objcclass(NSTableRowView)
-  public
-    tableView: TCocoaTableListView;
-    row: Integer;
-  public
-    procedure drawRect(dirtyRect: NSRect); override;
-  end;
-
 function LCLCoordToRow(tbl: NSTableView; X,Y: Integer): Integer;
 var
   pt : NSPoint;
@@ -372,30 +361,6 @@ begin
     ctx.Rectangle( 0, 0, width, height, True, cocoaBrush );
   finally
     ctx.Free;
-  end;
-end;
-
-procedure TCocoaTableRowView.drawRect(dirtyRect: NSRect);
-var
-  done: Boolean;
-begin
-  if NOT self.tableView.isOwnerDraw then begin
-    inherited drawRect( dirtyRect );
-    Exit;
-  end;
-
-  done:= self.tableView.lclCallDrawItem( row, self.bounds );
-
-  if done then begin
-    // the Cocoa default drawing cannot be skipped in NSTableView,
-    // we can only hide the CellViews to get the same effect.
-    // in the Lazarus IDE, there is a ListBox with OwnerDraw in Project-Forms,
-    // it's a case where the default drawing must be skipped.
-    if Assigned(self.tableView.lclGetPorcessor) then
-      self.tableView.lclGetPorcessor.onOwnerDrawItem( self );
-  end else begin
-    drawNSViewBackground( self, tableView.lclGetCanvas.Brush );
-    inherited drawRect( dirtyRect );
   end;
 end;
 
@@ -1422,16 +1387,6 @@ begin
   item.updateItemLayout( row, col );
 
   Result:= item;
-end;
-
-function TCocoaTableListView.tableView_rowViewForRow(
-  tableView: NSTableView; row: NSInteger): NSTableRowView;
-var
-  rowView: TCocoaTableRowView Absolute Result;
-begin
-  Result:= TCocoaTableRowView.alloc.init;
-  rowView.tableView:= self;
-  rowView.row:= row;
 end;
 
 procedure TCocoaTableListView.lclInsertItem(const AIndex: Integer);
