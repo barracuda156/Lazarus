@@ -36,7 +36,7 @@ type
 
   { TCocoaTableListItem }
 
-  TCocoaTableListItem = objcclass(NSTableCellView)
+  TCocoaTableListItem = objcclass(NSView)
   private
     _tableView: NSTableView;
     _column: NSTableColumn;
